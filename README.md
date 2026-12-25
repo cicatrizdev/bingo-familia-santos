@@ -20,7 +20,12 @@ App para quem canta o bingo da família. Interface em português (pt-BR), feita 
 - Visual inspirado no estandarte da família: linho creme, índigo do céu estrelado, dourado das estrelas e terracota das franjas.
 - Ajustes da revisão do Gate 1: estrela da prenda sorteada em dourado claro, ordem do histórico no modo 90 como `#1 · 1`, diálogo de desfazer fecha com `Esc` e prende o foco, botões da conferência com pelo menos 44 px.
 
-Os ícones atuais são provisórios (estrela dourada sobre índigo). Logo e ícones definitivos ficam para o Gate 3.
+## Gate 3 — Logo e ícones do estandarte (AC-8)
+
+- O estandarte limpo da família aparece no cabeçalho, ao lado de "Bingo da Família Santos", em todas as telas (`<picture>` com `logo-estandarte.webp` e `logo-estandarte.png` de reserva).
+- Ícones definitivos do estandarte: `icon-192.png`, `icon-512.png` e `icon-maskable-512.png` no manifest, `apple-touch-icon.png`, `favicon-32.png` e `favicon.ico` no `index.html`. Os ícones provisórios foram removidos.
+- O service worker pré-carrega o logo e todos os ícones, então eles aparecem também offline.
+- Ajustes do Gate 2: o manifest não trava mais a orientação (o tablet pode girar) e as pedras do quadro de 75 bolas têm altura limitada a 56 px no tablet, com menos rolagem e ainda pelo menos 44 px.
 
 ## Desenvolvimento
 
