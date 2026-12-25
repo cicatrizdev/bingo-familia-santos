@@ -29,12 +29,12 @@ export function VerifyScreen({ state, onRecordCheck, onClearChecks, onResume, on
     <div data-testid="verify">
       <section
         aria-labelledby="verify-title"
-        className="mx-3 mt-3 flex max-w-2xl flex-col gap-3 rounded-2xl border-4 sm:mx-auto border-emerald-500 bg-white p-3 shadow-md"
+        className="mx-3 mt-3 flex max-w-2xl flex-col gap-3 rounded-2xl border-4 border-forest bg-linen p-3 shadow-md sm:mx-auto"
       >
-        <h2 id="verify-title" className="text-xl font-extrabold text-emerald-800">
+        <h2 id="verify-title" className="text-xl font-extrabold text-forest">
           Conferir cartela
         </h2>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-ink-soft">
           Toque nos números da cartela ou digite um número para ver se já foi sorteado.
         </p>
 
@@ -45,7 +45,7 @@ export function VerifyScreen({ state, onRecordCheck, onClearChecks, onResume, on
             submit();
           }}
         >
-          <label className="flex flex-1 flex-col text-sm font-semibold text-slate-700">
+          <label className="flex flex-1 flex-col text-sm font-semibold text-ink">
             Número da cartela
             <input
               type="number"
@@ -54,18 +54,15 @@ export function VerifyScreen({ state, onRecordCheck, onClearChecks, onResume, on
               max={state.mode}
               value={text}
               onChange={(event) => setText(event.target.value)}
-              className="mt-1 h-12 w-full rounded-lg border-2 border-slate-300 px-3 text-lg"
+              className="mt-1 h-12 w-full rounded-lg border-2 border-line-strong px-3 text-lg"
             />
           </label>
-          <button
-            type="submit"
-            className="min-h-12 rounded-lg bg-emerald-600 px-4 font-bold text-white"
-          >
+          <button type="submit" className="min-h-12 rounded-lg bg-forest px-4 font-bold text-linen">
             Conferir número
           </button>
         </form>
         {error !== null && (
-          <p role="alert" className="text-sm font-semibold text-red-700">
+          <p role="alert" className="text-sm font-semibold text-crimson">
             {error}
           </p>
         )}
@@ -77,9 +74,9 @@ export function VerifyScreen({ state, onRecordCheck, onClearChecks, onResume, on
           {allBalls(state.mode).map((ball) => {
             const checked = state.checked.includes(ball);
             const drawn = state.drawn.includes(ball);
-            let look = "bg-slate-100 text-slate-700";
+            let look = "bg-linen-deep text-ink";
             if (checked) {
-              look = drawn ? "bg-emerald-600 text-white" : "bg-red-600 text-white";
+              look = drawn ? "bg-forest text-linen" : "bg-crimson text-linen";
             }
             return (
               <button
@@ -88,7 +85,7 @@ export function VerifyScreen({ state, onRecordCheck, onClearChecks, onResume, on
                 aria-label={`Conferir ${ball}`}
                 aria-pressed={checked}
                 onClick={() => onRecordCheck(ball)}
-                className={`flex aspect-square min-h-8 items-center justify-center rounded-md text-sm font-semibold ${look}`}
+                className={`flex aspect-square min-h-11 items-center justify-center rounded-md border border-line text-base font-bold tabular-nums ${look}`}
               >
                 {ball}
               </button>
@@ -98,19 +95,19 @@ export function VerifyScreen({ state, onRecordCheck, onClearChecks, onResume, on
 
         <div aria-live="polite">
           <div className="mb-1 flex flex-wrap items-center justify-between gap-x-2">
-            <h3 className="font-bold text-brand-900">Resultado da conferência</h3>
+            <h3 className="font-bold text-indigo-deep">Resultado da conferência</h3>
             {state.checked.length > 0 && (
               <button
                 type="button"
                 onClick={onClearChecks}
-                className="min-h-11 shrink-0 px-2 text-sm font-semibold whitespace-nowrap text-slate-600 underline"
+                className="min-h-11 shrink-0 px-2 text-sm font-semibold whitespace-nowrap text-ink-soft underline"
               >
                 Limpar conferência
               </button>
             )}
           </div>
           {state.checked.length === 0 ? (
-            <p className="text-sm text-slate-600">Nenhum número conferido ainda.</p>
+            <p className="text-sm text-ink-soft">Nenhum número conferido ainda.</p>
           ) : (
             <ul data-testid="check-results" className="flex flex-col gap-1.5">
               {state.checked.map((ball) => {
@@ -121,7 +118,7 @@ export function VerifyScreen({ state, onRecordCheck, onClearChecks, onResume, on
                     data-ball={ball}
                     data-result={drawn ? "drawn" : "not-drawn"}
                     className={`flex min-h-11 items-center justify-between rounded-lg px-3 font-bold ${
-                      drawn ? "bg-emerald-100 text-emerald-900" : "bg-red-100 text-red-900"
+                      drawn ? "bg-forest-soft text-forest" : "bg-crimson-soft text-crimson"
                     }`}
                   >
                     <span className="text-lg">{formatBall(state.mode, ball)}</span>
@@ -137,14 +134,14 @@ export function VerifyScreen({ state, onRecordCheck, onClearChecks, onResume, on
           <button
             type="button"
             onClick={onResume}
-            className="min-h-14 rounded-xl bg-brand-700 text-lg font-extrabold text-white"
+            className="min-h-14 rounded-xl bg-indigo text-lg font-extrabold text-linen"
           >
             Retomar rodada
           </button>
           <button
             type="button"
             onClick={onFinish}
-            className="min-h-14 rounded-xl bg-slate-800 text-lg font-extrabold text-white"
+            className="min-h-14 rounded-xl bg-indigo-deep text-lg font-extrabold text-linen"
           >
             Finalizar rodada
           </button>

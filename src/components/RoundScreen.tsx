@@ -22,12 +22,12 @@ export function RoundScreen({ state, onDraw, onUndo, onCheck }: Props) {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-3 px-3 py-4" data-testid="round">
       <div className="flex items-center justify-between gap-2">
-        <p className="rounded-full bg-brand-100 px-3 py-1 text-sm font-bold text-brand-900">
+        <p className="rounded-full bg-linen-deep px-3 py-1 text-sm font-bold text-indigo-deep">
           {state.mode} bolas
         </p>
         <p
           data-testid="counter"
-          className="rounded-full bg-brand-100 px-3 py-1 text-lg font-extrabold text-brand-900"
+          className="rounded-full bg-linen-deep px-3 py-1 text-lg font-extrabold text-indigo-deep"
         >
           {state.drawn.length} / {state.mode}
         </p>
@@ -37,7 +37,7 @@ export function RoundScreen({ state, onDraw, onUndo, onCheck }: Props) {
         <p
           role="status"
           data-testid="paused-banner"
-          className="rounded-xl bg-amber-100 px-3 py-2 text-center font-bold text-amber-900"
+          className="rounded-xl bg-gold-soft px-3 py-2 text-center font-bold text-indigo-deep"
         >
           Rodada pausada para conferência
         </p>
@@ -49,7 +49,7 @@ export function RoundScreen({ state, onDraw, onUndo, onCheck }: Props) {
         <p
           role="status"
           data-testid="exhausted"
-          className="rounded-xl bg-slate-200 px-3 py-2 text-center font-bold text-slate-800"
+          className="rounded-xl bg-linen-deep px-3 py-2 text-center font-bold text-ink"
         >
           Todas as {state.mode} pedras foram sorteadas.
         </p>
@@ -60,7 +60,7 @@ export function RoundScreen({ state, onDraw, onUndo, onCheck }: Props) {
           type="button"
           onClick={onDraw}
           disabled={!canDraw(state)}
-          className="min-h-16 rounded-2xl bg-brand-700 text-2xl font-black text-white shadow disabled:bg-slate-300 disabled:text-slate-600"
+          className="min-h-16 rounded-2xl bg-indigo text-2xl font-black text-linen shadow disabled:bg-line disabled:text-ink-soft"
         >
           Sortear
         </button>
@@ -68,7 +68,7 @@ export function RoundScreen({ state, onDraw, onUndo, onCheck }: Props) {
           type="button"
           onClick={onCheck}
           disabled={paused}
-          className="min-h-16 rounded-2xl bg-emerald-600 text-2xl font-black text-white shadow disabled:bg-slate-300 disabled:text-slate-600"
+          className="min-h-16 rounded-2xl bg-forest text-2xl font-black text-linen shadow disabled:bg-line disabled:text-ink-soft"
         >
           BINGO! Conferir
         </button>
@@ -78,7 +78,7 @@ export function RoundScreen({ state, onDraw, onUndo, onCheck }: Props) {
         type="button"
         onClick={() => setConfirmUndo(true)}
         disabled={!canUndo(state)}
-        className="min-h-12 rounded-xl border-2 border-brand-300 bg-white font-bold text-brand-900 disabled:opacity-40"
+        className="min-h-12 rounded-xl border-2 border-line-strong bg-linen font-bold text-indigo-deep disabled:opacity-40"
       >
         Desfazer última pedra
       </button>

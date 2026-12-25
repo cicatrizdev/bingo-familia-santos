@@ -40,8 +40,16 @@ async function expectTouchTarget(page: Page, name: string) {
   }
 }
 
-async function startRound(page: Page, mode: 75 | 90, prendas: number[] = []) {
+/** Opens a fresh setup screen, discarding any round persisted by Gate 2 storage. */
+async function freshSetup(page: Page) {
   await page.goto("/");
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await expect(page.getByTestId("setup")).toBeVisible();
+}
+
+async function startRound(page: Page, mode: 75 | 90, prendas: number[] = []) {
+  await freshSetup(page);
   await page.getByRole("button", { name: new RegExp(`^${mode} bolas`) }).click();
   for (const p of prendas) {
     await page.getByRole("button", { name: `Prenda ${p}`, exact: true }).click();
@@ -61,7 +69,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("AC-1 setup screen, random prendas, fresh 75 and 90 boards", async ({ page }, testInfo) => {
-  await page.goto("/");
+  await freshSetup(page);
   await expect(page.getByRole("heading", { name: "Bingo da Família Santos" })).toBeVisible();
   await page.getByLabel("Quantidade aleatória").fill("4");
   await page.getByRole("button", { name: "Sortear prendas" }).click();

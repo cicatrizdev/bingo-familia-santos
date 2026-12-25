@@ -6,6 +6,13 @@ const STATE_LABEL = {
   last: "última pedra",
 } as const;
 
+/** Star colour per cell background, chosen for crisp contrast. */
+const STAR_COLOR = {
+  undrawn: "text-terra-deep",
+  drawn: "text-gold-light",
+  last: "text-indigo-deep",
+} as const;
+
 export function Board({ state }: { state: RoundState }) {
   const cells = boardCells(state);
   const columns =
@@ -13,14 +20,17 @@ export function Board({ state }: { state: RoundState }) {
       ? "grid-flow-col grid-cols-5 grid-rows-[repeat(15,minmax(0,1fr))]"
       : "grid-cols-10";
   return (
-    <section aria-labelledby="board-title" className="rounded-2xl bg-white p-3 shadow-sm">
-      <h2 id="board-title" className="mb-2 text-base font-bold text-brand-900">
+    <section
+      aria-labelledby="board-title"
+      className="rounded-2xl border border-line bg-linen p-3 shadow-sm"
+    >
+      <h2 id="board-title" className="mb-2 text-base font-bold text-indigo-deep">
         Quadro de pedras
       </h2>
       {state.mode === 75 && (
         <div
           aria-hidden="true"
-          className="mb-1 grid grid-cols-5 gap-1 text-center font-extrabold text-brand-700"
+          className="mb-1 grid grid-cols-5 gap-1 text-center font-extrabold text-indigo"
         >
           {["B", "I", "N", "G", "O"].map((letter) => (
             <span key={letter}>{letter}</span>
@@ -34,12 +44,13 @@ export function Board({ state }: { state: RoundState }) {
       >
         {cells.map((cell) => {
           const base =
-            "relative flex aspect-square min-h-7 items-center justify-center rounded-md text-sm font-semibold sm:text-base";
-          let look = "bg-slate-100 text-slate-600";
-          if (cell.state === "drawn") look = "bg-brand-700 text-white";
-          if (cell.state === "last") look = "bg-amber-400 text-brand-900 ring-4 ring-amber-600";
+            "relative flex aspect-square min-h-7 items-center justify-center rounded-md border text-sm font-bold tabular-nums sm:text-base";
+          let look = "border-line bg-linen-deep text-ink-soft";
+          if (cell.state === "drawn") look = "border-indigo-deep bg-indigo text-linen";
+          if (cell.state === "last")
+            look = "border-gold bg-gold-light text-indigo-deep ring-3 ring-gold";
           const prendaLook = cell.prenda
-            ? "outline-3 outline-dashed outline-pink-600 outline-offset-[-3px]"
+            ? "outline-3 outline-dashed outline-terra outline-offset-[-3px]"
             : "";
           return (
             <li
@@ -54,7 +65,8 @@ export function Board({ state }: { state: RoundState }) {
               {cell.prenda && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-0 right-0.5 text-[9px] leading-none text-pink-600 sm:text-xs"
+                  data-testid={`star-${cell.ball}`}
+                  className={`absolute top-0 right-0.5 text-[9px] leading-none sm:text-xs ${STAR_COLOR[cell.state]}`}
                 >
                   ★
                 </span>
@@ -70,30 +82,35 @@ export function Board({ state }: { state: RoundState }) {
 
 function Legend() {
   const item = "flex items-center gap-2";
-  const swatch = "inline-block h-5 w-5 shrink-0 rounded";
+  const swatch = "inline-block h-5 w-5 shrink-0 rounded border";
   return (
     <ul
       data-testid="legend"
       aria-label="Legenda do quadro"
-      className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-slate-700"
+      className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-ink"
     >
       <li className={item}>
-        <span aria-hidden="true" className={`${swatch} bg-slate-100 ring-1 ring-slate-300`} />
+        <span aria-hidden="true" className={`${swatch} border-line bg-linen-deep`} />
         Não sorteada
       </li>
       <li className={item}>
-        <span aria-hidden="true" className={`${swatch} bg-brand-700`} />
+        <span aria-hidden="true" className={`${swatch} border-indigo-deep bg-indigo`} />
         Sorteada
       </li>
       <li className={item}>
-        <span aria-hidden="true" className={`${swatch} bg-amber-400 ring-2 ring-amber-600`} />
+        <span
+          aria-hidden="true"
+          className={`${swatch} border-gold bg-gold-light ring-2 ring-gold`}
+        />
         Última pedra
       </li>
       <li className={item}>
         <span
           aria-hidden="true"
-          className={`${swatch} bg-white outline-3 outline-dashed outline-pink-600 outline-offset-[-3px]`}
-        />
+          className={`${swatch} relative border-line bg-linen-deep outline-3 outline-dashed outline-terra outline-offset-[-3px]`}
+        >
+          <span className="absolute top-0 right-0 text-[8px] leading-none text-terra-deep">★</span>
+        </span>
         Prenda ★
       </li>
     </ul>
