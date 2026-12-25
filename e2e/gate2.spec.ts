@@ -203,7 +203,7 @@ test("AC-6 service worker active, manifest valid and icons served", async ({ pag
   expect(sw.active).toBe("activated");
   expect(sw.script).toContain("/sw.js");
   expect(sw.controlled).toBe(true);
-  for (const asset of ["/index.html", "/manifest.webmanifest", "/pwa-192x192.png"]) {
+  for (const asset of ["/index.html", "/manifest.webmanifest", "/icon-192.png"]) {
     expect(sw.cached).toContain(asset);
   }
   expect(sw.cached.some((path) => path.endsWith(".js") && path.startsWith("/assets/"))).toBe(true);
@@ -230,7 +230,7 @@ test("AC-6 service worker active, manifest valid and icons served", async ({ pag
     expect(response.status(), icon.src).toBe(200);
     expect(response.headers()["content-type"]).toContain("image/png");
   }
-  for (const asset of ["/apple-touch-icon.png", "/favicon.svg", "/favicon.ico", "/sw.js"]) {
+  for (const asset of ["/apple-touch-icon.png", "/favicon-32.png", "/favicon.ico", "/sw.js"]) {
     expect((await page.request.get(asset)).status(), asset).toBe(200);
   }
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute(

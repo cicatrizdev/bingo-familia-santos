@@ -43,8 +43,11 @@ export function Board({ state }: { state: RoundState }) {
         aria-label={`Quadro com ${state.mode} pedras`}
       >
         {cells.map((cell) => {
-          const base =
-            "relative flex aspect-square min-h-7 items-center justify-center rounded-md border text-sm font-bold tabular-nums sm:text-base";
+          // On tablet the 75-ball board (5 x 15) would make square tiles ~120 px
+          // tall; cap them so the board needs less scrolling while staying >= 44 px.
+          const shape =
+            state.mode === 75 ? "aspect-square md:aspect-auto md:h-14" : "aspect-square";
+          const base = `relative flex ${shape} min-h-7 items-center justify-center rounded-md border text-sm font-bold tabular-nums sm:text-base`;
           let look = "border-line bg-linen-deep text-ink-soft";
           if (cell.state === "drawn") look = "border-indigo-deep bg-indigo text-linen";
           if (cell.state === "last")

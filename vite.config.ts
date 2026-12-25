@@ -11,7 +11,13 @@ export default defineConfig({
       strategies: "generateSW",
       registerType: "autoUpdate",
       injectRegister: "auto",
-      includeAssets: ["favicon.ico", "favicon.svg", "apple-touch-icon.png"],
+      includeAssets: [
+        "favicon.ico",
+        "favicon-32.png",
+        "apple-touch-icon.png",
+        "logo-estandarte.webp",
+        "logo-estandarte.png",
+      ],
       manifest: {
         id: "/",
         name: "Bingo da Família Santos",
@@ -23,14 +29,13 @@ export default defineConfig({
         start_url: "/",
         scope: "/",
         display: "standalone",
-        orientation: "portrait",
         theme_color: "#3d3a5c",
         background_color: "#faf6ef",
         icons: [
-          { src: "pwa-192x192.png", sizes: "192x192", type: "image/png", purpose: "any" },
-          { src: "pwa-512x512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+          { src: "icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
           {
-            src: "pwa-maskable-512x512.png",
+            src: "icon-maskable-512.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "maskable",
@@ -38,7 +43,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,webmanifest}"],
+        globPatterns: ["**/*.{js,css,html,ico,png,svg,webp,webmanifest}"],
         navigateFallback: "index.html",
         cleanupOutdatedCaches: true,
       },
