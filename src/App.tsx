@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Header } from "./components/Header";
 import { RoundScreen } from "./components/RoundScreen";
 import { SetupScreen } from "./components/SetupScreen";
@@ -8,7 +8,6 @@ import {
   type BingoMode,
   clearChecks,
   clearPrendas,
-  createRound,
   drawBall,
   finishRound,
   newRound,
@@ -22,9 +21,15 @@ import {
   togglePrenda,
   undoLastDraw,
 } from "./engine";
+import { loadRound, saveRound } from "./storage/roundStorage";
 
 export default function App() {
-  const [state, setState] = useState<RoundState>(() => createRound(75));
+  const [state, setState] = useState<RoundState>(() => loadRound());
+
+  // Persist on every state transition (including the initial restore).
+  useEffect(() => {
+    saveRound(state);
+  }, [state]);
 
   return (
     <div className="min-h-dvh">

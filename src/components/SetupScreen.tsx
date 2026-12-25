@@ -39,9 +39,7 @@ export function SetupScreen({
         aria-pressed={selected}
         onClick={() => onMode(mode)}
         className={`min-h-16 flex-1 rounded-xl border-2 px-3 py-2 text-left ${
-          selected
-            ? "border-brand-700 bg-brand-700 text-white"
-            : "border-brand-200 bg-white text-brand-900"
+          selected ? "border-indigo bg-indigo text-linen" : "border-line bg-linen text-indigo-deep"
         }`}
       >
         <span className="block text-lg font-extrabold">{title}</span>
@@ -52,8 +50,11 @@ export function SetupScreen({
 
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-3 py-4" data-testid="setup">
-      <section aria-labelledby="mode-title" className="rounded-2xl bg-white p-3 shadow-sm">
-        <h2 id="mode-title" className="mb-2 text-lg font-bold text-brand-900">
+      <section
+        aria-labelledby="mode-title"
+        className="rounded-2xl border border-line bg-linen p-3 shadow-sm"
+      >
+        <h2 id="mode-title" className="mb-2 text-lg font-bold text-indigo-deep">
           1. Quantidade de pedras
         </h2>
         <div className="flex gap-2">
@@ -62,17 +63,20 @@ export function SetupScreen({
         </div>
       </section>
 
-      <section aria-labelledby="prendas-title" className="rounded-2xl bg-white p-3 shadow-sm">
-        <h2 id="prendas-title" className="mb-1 text-lg font-bold text-brand-900">
+      <section
+        aria-labelledby="prendas-title"
+        className="rounded-2xl border border-line bg-linen p-3 shadow-sm"
+      >
+        <h2 id="prendas-title" className="mb-1 text-lg font-bold text-indigo-deep">
           2. Prendas (opcional)
         </h2>
-        <p className="mb-3 text-sm text-slate-600">
+        <p className="mb-3 text-sm text-ink-soft">
           Toque nos números para escolher as prendas, ou sorteie uma quantidade aleatória. Dá para
           ajustar antes de iniciar.
         </p>
 
         <div className="mb-3 flex flex-wrap items-end gap-2">
-          <label className="flex flex-col text-sm font-semibold text-slate-700">
+          <label className="flex flex-col text-sm font-semibold text-ink">
             Quantidade aleatória
             <input
               type="number"
@@ -81,13 +85,13 @@ export function SetupScreen({
               max={state.mode}
               value={countText}
               onChange={(event) => setCountText(event.target.value)}
-              className="mt-1 h-11 w-28 rounded-lg border-2 border-slate-300 px-3 text-lg"
+              className="mt-1 h-11 w-28 rounded-lg border-2 border-line-strong px-3 text-lg"
             />
           </label>
           <button
             type="button"
             onClick={generate}
-            className="min-h-11 rounded-lg bg-pink-600 px-4 font-bold text-white"
+            className="min-h-11 rounded-lg bg-terra px-4 font-bold text-linen"
           >
             Sortear prendas
           </button>
@@ -95,18 +99,18 @@ export function SetupScreen({
             type="button"
             onClick={onClearPrendas}
             disabled={state.prendas.length === 0}
-            className="min-h-11 rounded-lg border-2 border-slate-300 px-4 font-semibold text-slate-700 disabled:opacity-40"
+            className="min-h-11 rounded-lg border-2 border-line-strong px-4 font-semibold text-ink disabled:opacity-40"
           >
             Limpar prendas
           </button>
         </div>
         {error !== null && (
-          <p role="alert" className="mb-2 text-sm font-semibold text-red-700">
+          <p role="alert" className="mb-2 text-sm font-semibold text-crimson">
             {error}
           </p>
         )}
 
-        <p data-testid="setup-prendas" className="mb-2 text-sm font-semibold text-brand-900">
+        <p data-testid="setup-prendas" className="mb-2 text-sm font-semibold text-indigo-deep">
           Prendas escolhidas ({state.prendas.length}):{" "}
           {state.prendas.length === 0
             ? "nenhuma"
@@ -128,10 +132,10 @@ export function SetupScreen({
                   aria-pressed={selected}
                   aria-label={`Prenda ${ball}`}
                   onClick={() => onTogglePrenda(ball)}
-                  className={`flex aspect-square min-h-8 items-center justify-center rounded-md text-sm font-semibold ${
+                  className={`flex aspect-square min-h-11 items-center justify-center rounded-md border border-line text-base font-bold tabular-nums ${
                     selected
-                      ? "bg-pink-600 text-white outline-3 outline-pink-800 outline-offset-[-3px]"
-                      : "bg-slate-100 text-slate-700"
+                      ? "bg-terra text-linen outline-3 outline-terra-deep outline-offset-[-3px]"
+                      : "bg-linen-deep text-ink"
                   }`}
                 >
                   {ball}
@@ -145,7 +149,7 @@ export function SetupScreen({
       <button
         type="button"
         onClick={onStart}
-        className="min-h-14 rounded-2xl bg-brand-700 text-xl font-extrabold text-white shadow"
+        className="min-h-14 rounded-2xl bg-indigo text-xl font-extrabold text-linen shadow"
       >
         Iniciar rodada
       </button>
